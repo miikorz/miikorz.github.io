@@ -16,7 +16,7 @@ Back when writing code by hand was still “in fashion,” my go-to stack was Re
 
 Working with agents has given me the freedom to move between stacks. I can start with what the product needs and choose the tools that fit. One part I particularly enjoy is figuring out how to get more out of the model I’m already using.
 
-When I coordinate several agents, I decide which part of the problem each one takes on, what context it needs, and how I’ll check its work. If the result misses the mark, those are the first decisions I revisit. Did I leave out something important? Did I ask one agent to do too much at once? That kind of judgment draws on my experience as an engineer, and it’s where my day-to-day work has changed the most.
+Orchestrating agents has made software architecture my main responsibility in the codebase. I decide how the pieces fit together and how each change fits into the wider system. With that in mind, I choose which part of the problem each one takes on, what context it needs, and how I’ll check its work. If the result misses the mark, those are the first decisions I revisit. Did I leave out something important? Did I ask one agent to do too much at once? That kind of judgment draws on my experience as an engineer, and it’s where my day-to-day work has changed the most.
 
 ## The apps I build on my own time
 
@@ -31,6 +31,14 @@ Say I’m running a role-playing game on Saturday and I’m two players short. I
 I built the iOS and Android app with React Native and Expo. I like that someone can open Summon to find their first game and come back next time as the person hosting it.
 
 [App Store](https://apps.apple.com/es/app/summon-game-hub-management/id6761488063?l=en-GB) · [Google Play](https://play.google.com/store/apps/details?id=com.summonapp.mobile) · [Summon on Instagram](https://www.instagram.com/summon_app/)
+
+### SyncPal
+
+I built SyncPal for Shopify merchants who take payments through PayPal. It saves them from copying tracking numbers from one platform to the other, shipment by shipment.
+
+Say a customer pays with PayPal and the shop ships the order a day later. Once the merchant has connected their PayPal account, they can enter the carrier and tracking number in Shopify as usual. SyncPal finds the matching PayPal payment and attaches the shipping details. If PayPal is holding the funds, it then has the tracking information it can use to confirm delivery.
+
+I designed the sync to run in the background. If PayPal is temporarily unavailable, SyncPal can try again. I also built a history view inside Shopify so merchants can see which updates went through and retry a failed one.
 
 ## Let’s talk
 
@@ -60,7 +68,7 @@ Cuando programar a mano todavía «se estilaba», mi combinación favorita era R
 
 Trabajar con agentes me ha dado libertad para moverme entre stacks. Hoy puedo partir de lo que necesita el producto y elegir la tecnología que mejor encaja. Y hay una parte de ese trabajo que me gusta especialmente: aprender a sacarle más partido al modelo que ya tengo delante.
 
-Cuando orquesto agentes, tengo que decidir qué parte del problema le doy a cada uno, qué necesita saber y cómo voy a comprobar lo que me devuelve. Si un resultado se queda corto, puedo volver sobre esas decisiones. ¿Le faltaba contexto? ¿Le pedí demasiadas cosas a la vez? Ahí es donde más se nota mi experiencia como ingeniero y donde más ha cambiado mi manera de desarrollar.
+Gracias a la orquestación de agentes, mi papel principal en el código es el de arquitecto de software. Decido cómo se relacionan las distintas partes del sistema y dónde encaja cada cambio. A partir de ahí, elijo qué parte del problema le doy a cada uno, qué necesita saber y cómo voy a comprobar lo que me devuelve. Si un resultado se queda corto, puedo volver sobre esas decisiones. ¿Le faltaba contexto? ¿Le pedí demasiadas cosas a la vez? Ahí es donde más se nota mi experiencia como ingeniero y donde más ha cambiado mi manera de desarrollar.
 
 ## Las apps que hago por mi cuenta
 
@@ -77,6 +85,14 @@ Imagina que quiero montar una partida de rol el sábado y me faltan dos personas
 Desarrollé la app con React Native y Expo para iOS y Android. Me gusta que alguien pueda llegar a Summon buscando su primera partida y, la próxima vez, ser quien convoque a los demás.
 
 [App Store](https://apps.apple.com/es/app/summon-game-hub-management/id6761488063?l=en-GB) · [Google Play](https://play.google.com/store/apps/details?id=com.summonapp.mobile) · [Instagram de Summon](https://www.instagram.com/summon_app/)
+
+### SyncPal
+
+Creé SyncPal para quienes venden en Shopify y cobran a través de PayPal. Con la app les ahorro tener que copiar los números de seguimiento de una plataforma a otra, envío por envío.
+
+Imagina que alguien paga con PayPal y la tienda envía el pedido al día siguiente. Una vez conectada su cuenta de PayPal, la tienda registra el transportista y el número de seguimiento en Shopify como siempre. SyncPal localiza el pago correspondiente en PayPal y le añade los datos del envío. Si el dinero está retenido, PayPal ya tiene el seguimiento que puede usar para comprobar la entrega.
+
+Diseñé la sincronización para que se ejecute en segundo plano. Si PayPal deja de responder un momento, SyncPal puede volver a intentarlo. También añadí un historial dentro de Shopify para que quien gestiona la tienda pueda ver qué envíos se han sincronizado y reintentar los que hayan fallado.
 
 ## ¿Hablamos?
 
