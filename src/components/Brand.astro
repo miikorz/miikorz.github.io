@@ -1,0 +1,31 @@
+<a class="brand" href="#intro" aria-label="Miguel Burdeos">
+  <span class="signature" aria-hidden="true"><span>Miguel B</span><span class="signature-fold"><span class="signature-letters">{[...'urdeos'].map((letter, i) => <i style={`--order:${i}`}>{letter}</i>)}</span></span><b>.</b></span>
+</a>
+<script>
+  // On touch, the header repeats the signature when the footer takes you home.
+  let release: ReturnType<typeof setTimeout>;
+  document.querySelectorAll<HTMLAnchorElement>('.brand').forEach(brand => {
+    brand.addEventListener('pointerup', event => {
+      if (event.pointerType === 'mouse') return;
+      clearTimeout(release);
+      document.documentElement.dataset.signing = '';
+      release = setTimeout(() => { delete document.documentElement.dataset.signing; }, 1800);
+    });
+  });
+</script>
+<style>
+  .brand { display: inline-flex; align-items: center; flex: 0 0 auto; width: 7.3em; min-height: 44px; color: var(--ink); text-decoration: none; font: 550 clamp(15px, 1.15vw, 19px)/1.1 var(--sans); letter-spacing: -.045em; }
+  .signature { display: inline-flex; align-items: baseline; white-space: pre; }
+  .signature-fold { display: inline-grid; grid-template-columns: 0fr; transition: grid-template-columns 390ms cubic-bezier(.22,.75,.22,1); }
+  .signature-letters { overflow: clip; min-width: 0; white-space: nowrap; }
+  .signature-letters i { display: inline-block; font-style: normal; opacity: 0; transform: translateY(.75em) rotate(9deg); transition: opacity 140ms, transform 210ms; }
+  .signature b { color: var(--accent); margin-left: .03em; transition: opacity 120ms; }
+  .brand:focus-visible, :global(html[data-signing]) .brand { --signed-width: 1fr; --signed-y: 0; --signed-rotation: 0deg; --signed-alpha: 1; --dot-alpha: 0; }
+  @media (hover: hover) { .brand:hover { --signed-width: 1fr; --signed-y: 0; --signed-rotation: 0deg; --signed-alpha: 1; --dot-alpha: 0; } }
+  .signature-fold { grid-template-columns: var(--signed-width, 0fr); }
+  .signature-letters i { opacity: var(--signed-alpha, 0); transform: translateY(var(--signed-y, .75em)) rotate(var(--signed-rotation, 9deg)); transition-delay: calc(var(--order) * 22ms); }
+  .signature b { opacity: var(--dot-alpha, 1); }
+  @media (max-width: 360px) { .brand { font-size: 13.5px; } }
+  @media (prefers-reduced-motion: reduce) { .signature * { transition: none; } }
+  :global(html[data-motion="off"]) .signature * { transition: none; }
+</style>

@@ -1,0 +1,133 @@
+---
+import Projects from '../components/Projects.astro';
+import PortraitInstrument from '../components/PortraitInstrument.astro';
+import Engineering from '../components/Engineering.astro';
+import Brand from '../components/Brand.astro';
+import MotionControl from '../components/MotionControl.astro';
+import Arrow from '../components/Arrow.astro';
+import DecryptedText from '../components/bits/DecryptedText';
+import PressureText from '../components/bits/PressureText';
+import EngineRev from '../components/bits/EngineRev';
+import { getContent } from '../lib/content';
+import '@fontsource/barlow-condensed/latin-800.css';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/portfolio.css';
+
+export function getStaticPaths() {
+  return [{params: {locale: undefined}}, {params: {locale: 'es'}}];
+}
+const lang = Astro.params.locale === 'es' ? 'es' : 'en';
+const es = lang === 'es';
+const copy = getContent(lang);
+const home = es ? '/es/' : '/';
+const name = 'Miguel Burdeos Tébar';
+const pageTitle = es ? name + ' · Portfolio de producto' : name + ' · Product engineering portfolio';
+const [role, bio, motorQuote] = copy.intro.paragraphs;
+const description = role + '. ' + bio.split(/(?<=\.)\s+/)[0];
+const names = name.split(' ');
+const greeting = copy.intro.title.slice(0, copy.intro.title.lastIndexOf(name)).trim();
+const chapters = [
+  { href: '#about', label: es ? 'Sobre mí' : 'About' },
+  { href: '#zinklar', label: es ? 'Trabajo' : 'Work' },
+  { href: '#projects', label: es ? 'Proyectos' : 'Projects' },
+];
+const shareImage = new URL('/share.jpg', Astro.site);
+const portraitDescription = es ? 'Miguel Burdeos Tébar junto a su retrato en blanco y negro sobre un disco bermellón.' : 'Miguel Burdeos Tébar’s name beside his monochrome portrait on a vermilion disc.';
+---
+<!doctype html>
+<html lang={lang} data-type="software" data-motion="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="page-type" content="software" /><meta name="site-kind" content="software" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#10100f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(home, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL('/', Astro.site)} />
+    <link rel="alternate" hreflang="es" href={new URL('/es/', Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    <meta property="og:type" content="website" /><meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={es ? 'es_ES' : 'en_GB'} />
+    <meta property="og:url" content={new URL(home, Astro.site)} /><meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content={portraitDescription} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem('portfolio-motion') === 'off') {
+          document.documentElement.dataset.motion = 'off';
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#intro">{es ? 'Saltar al contenido' : 'Skip to content'}</a>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <Brand />
+        <nav class="chapter-nav" aria-label={es ? 'Capítulos' : 'Chapters'}>
+          {chapters.map(({href,label}) => <a href={href} data-chapter-link>{label}</a>)}
+        </nav>
+        <div class="nav-tools">
+          <MotionControl {lang}/>
+          <nav class="languages" aria-label={es ? 'Idioma' : 'Language'}>
+            {(['en','es'] as const).map(code => code === lang
+              ? <span lang={code} aria-current="page">{code.toUpperCase()}</span>
+              : <a data-language-switch href={code === 'es' ? '/es/' : '/'} hreflang={code} lang={code} aria-label={code === 'es' ? 'Español' : 'English'}>{code.toUpperCase()}</a>)}
+          </nav>
+          <a class="header-contact" href="#contact" data-chapter-link>{es ? 'Contacto' : 'Contact'} <Arrow/></a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="intro" class="hero" data-enter tabindex="-1" aria-labelledby="name">
+        <div class="wrap hero-sheet">
+          <div class="hero-copy">
+            <h1 id="name" aria-label={copy.intro.title}>
+              <span class="hero-greeting">{greeting}</span>
+              {names.map((part, i) => <span class:list={['name-line', { 'last-name': i === 2 }]}><PressureText client:visible text={part} /></span>)}
+            </h1>
+            <p class="role">{role}</p>
+            <a class="hero-action chapter-link" href="#projects"><DecryptedText client:visible text={es ? 'Ver mis proyectos' : 'View my projects'} /><Arrow direction="down"/></a>
+          </div>
+          <div class="hero-art"><PortraitInstrument {lang}/></div>
+          <div class="hero-foot">
+            <a href="#about" class="story-jump"><span class="down-icon"><Arrow direction="down"/></span>{es ? 'Sobre mí' : 'About me'}</a>
+            <div class="hero-ruler" aria-hidden="true"></div>
+            <span class="register" aria-hidden="true">+</span>
+          </div>
+        </div>
+      </section>
+      <section id="about" class="about" aria-labelledby="about-heading">
+        <div class="wrap about-grid">
+          <div class="about-text">
+            <h2 id="about-heading">{es ? 'Sobre mí' : 'About me'}<span aria-hidden="true">.</span></h2>
+            <p>{bio}</p>
+          </div>
+          <blockquote class="engine-quote">
+            <EngineRev {lang} client:visible />
+            <p>{motorQuote}</p>
+          </blockquote>
+        </div>
+      </section>
+      <Engineering {lang} work={copy.zinklar} architecture={copy.architecture} />
+      <Projects {lang} intro={copy.projects} summon={copy.summon} syncpal={copy.syncpal}/>
+      <section id="contact" class="contact" aria-labelledby="contact-heading">
+        <div class="wrap contact-inner">
+          <h2 id="contact-heading">{copy.contact.title}</h2>
+          <div class="contact-content">
+            {copy.contact.paragraphs.map(p => <p>{p}</p>)}
+            <div class="contact-links">{copy.contact.links.map(link => <a href={link.href}><DecryptedText client:visible text={link.label}/><Arrow/></a>)}</div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><div class="wrap closing"><Brand /><a href="#intro">{es ? 'Volver arriba' : 'Back to top'} <Arrow direction="up"/></a></div></footer>
+    <script>import '../scripts/navigation';</script>
+  </body>
+</html>

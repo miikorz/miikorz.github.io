@@ -2,13 +2,15 @@
 
 # I’m Miguel Burdeos Tébar
 
-I’m a full-stack product engineer. I love turning ideas (including my own) into great products, and I enjoy meeting people who are working on theirs. Sport is part of my everyday life. Whether I’m at the gym, playing padel, running, or cycling, it helps me clear my head and gives me energy for the rest of the day.
+Product Engineer
+
+I love turning ideas (including my own) into great products, and I enjoy meeting people who are working on theirs. Sport is part of my everyday life. Whether I’m at the gym, playing padel, running, or cycling, it helps me clear my head and gives me energy for the rest of the day.
 
 I also love anything with an engine.
 
-## I currently work as a full-stack product engineer at Zinklar
+## What I build at work
 
-Zinklar is Spain’s leading market research platform. A question our customers might bring to Zinklar is “Which of these two packaging designs is easier to understand, and why?” To answer it, they need to hear from the people who might actually buy the product and make sense of what they say.
+I’m a product engineer at Zinklar, Spain’s leading market research platform. A customer might ask us, “Which purchases do people turn to AI for?” We help them ask shoppers directly and explore what’s behind their answers.
 
 My team and I build the tools that take them from that first question to a decision. We develop AI agents, integrate them into the platform, and build features that help dozens of customers figure out what their research means and what to do next.
 
@@ -16,7 +18,7 @@ Every day, we look for ways to improve how we work with AI agents. We pay partic
 
 ## How do I write software these days?
 
-Back when writing code by hand was still “in fashion,” my go-to stack was React, TypeScript, and Node.js. Ask me today and I’ll give you the same answer. What’s changed is how much that preference matters when I start a project.
+Back when writing code by hand was still “in fashion,” my go-to stack was React, TypeScript, and Node.js. Ask me today and I’ll give you the same answer. What’s changed is how much that preference matters when I start a project. On the frontend I’ve worked with React Hooks, Redux, Redux-Saga, Apollo GraphQL, HTML5, CSS3, Sass and Tailwind CSS. On the backend I’ve used Prisma with Node.js and TypeScript. I use domain-driven design (DDD) to model the problem, and most of my cloud experience is on AWS.
 
 Working with AI agents has given me the freedom to move between stacks. I can start with what the product needs and choose the tools that fit. I particularly enjoy figuring out how to get the best performance out of the model I’m already using, designing software architectures, and automating processes.
 
@@ -58,15 +60,17 @@ I’d love to hear what you’re building.
 
 # Soy Miguel Burdeos Tébar
 
-    Product engineer full-stack. Me encanta convertir grandes ideas (también las mías) en grandes productos y conocer a gente que está dando forma a los suyos. El deporte forma parte de mi día a día. Ir al gimnasio, jugar al pádel, correr o salir en bici me ayuda a despejar la cabeza y me permite seguir con el resto del día.
+Product Engineer
+
+Me encanta convertir grandes ideas (también las mías) en grandes productos y conocer a gente que está dando forma a los suyos. El deporte forma parte de mi día a día. Ir al gimnasio, jugar al pádel, correr o salir en bici me ayuda a despejar la cabeza y me permite seguir con el resto del día.
 
 A su vez, soy un entusiasta de todo lo que lleve motor.
 
 <!-- Apertura con mi retrato. El tratamiento de la foto se decidirá con la paleta de la web. El sepia es una posibilidad. El relato continúa en vertical al hacer scroll, con efecto parallax en la fase de diseño. -->
 
-## Actualmente trabajo como product engineer full-stack en Zinklar
+## Qué construyo en mi trabajo
 
-Zinklar es la plataforma líder en market research de España. Una pregunta que pueden plantearnos nuestros clientes es «¿Cuál de estos dos diseños de envase se entiende mejor y por qué?». Para responderla, necesitan escuchar a quienes podrían comprar el producto e interpretar sus respuestas.
+Soy product engineer en Zinklar, la plataforma española líder en investigación de mercados. Un cliente podría preguntarnos «¿Para qué compras recurre la gente a la IA?». Le ayudamos a preguntárselo directamente a los compradores y a entender qué hay detrás de sus respuestas.
 
 Mi equipo y yo creamos las herramientas que permiten a nuestros clientes pasar de esa primera pregunta a una decisión. Desarrollamos agentes de IA, los integramos en la plataforma y creamos funcionalidades con las que ayudamos a decenas de clientes a sacar conclusiones de sus estudios y decidir qué hacer con ellas.
 
@@ -74,7 +78,7 @@ Cada día buscamos formas de mejorar cómo trabajamos con los agentes de IA. Pre
 
 ## ¿Cómo programo hoy en día?
 
-Cuando programar a mano todavía «se estilaba», mi combinación favorita era React, TypeScript y Node.js. Y, si me preguntas hoy, sigue siendo la misma. Lo que ha cambiado es el peso que tiene esa preferencia cuando empiezo un proyecto.
+Cuando programar a mano todavía «se estilaba», mi combinación favorita era React, TypeScript y Node.js. Y, si me preguntas hoy, sigue siendo la misma. Lo que ha cambiado es el peso que tiene esa preferencia cuando empiezo un proyecto. En frontend he trabajado con React Hooks, Redux, Redux-Saga, Apollo GraphQL, HTML5, CSS3, Sass y Tailwind CSS. En backend he usado Prisma con Node.js y TypeScript. Utilizo diseño guiado por el dominio (DDD) para modelar el problema y la mayor parte de mi experiencia en la nube es con AWS.
 
 Trabajar con agentes de IA me ha dado libertad para moverme entre stacks. Puedo partir de lo que necesita el producto y elegir las herramientas que mejor encajan. Disfruto especialmente buscando cómo sacarle el máximo rendimiento al modelo que ya estoy usando, diseñando arquitecturas de software y automatizando procesos.
 

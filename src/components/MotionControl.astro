@@ -1,0 +1,38 @@
+---
+import type { Language } from '../lib/content';
+const {lang} = Astro.props as {lang: Language};
+const es = lang === 'es';
+---
+<button class="motion-control" type="button" data-motion-control hidden
+  data-on-label={es ? 'Pausar el movimiento' : 'Pause motion'}
+  data-off-label={es ? 'Activar el movimiento' : 'Enable motion'}
+  aria-label={es ? 'Pausar el movimiento' : 'Pause motion'}>
+  <span class="motion-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+<script>
+  const control = document.querySelector<HTMLButtonElement>('[data-motion-control]');
+  if (control) {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    let choice: string | null = null;
+    try { choice = localStorage.getItem('portfolio-motion'); } catch { /* Storage is optional. */ }
+    const sync = () => {
+      const on = !preference.matches && choice !== 'off';
+      document.documentElement.dataset.motion = on ? 'on' : 'off';
+      const label = preference.matches
+        ? (document.documentElement.lang === 'es' ? 'Movimiento reducido por el sistema' : 'Motion reduced by system preference')
+        : (on ? control.dataset.onLabel! : control.dataset.offLabel!);
+      control.setAttribute('aria-label', label);
+      control.title = label;
+      control.disabled = preference.matches;
+      control.hidden = false;
+      window.dispatchEvent(new Event('portfolio-motion-change'));
+    };
+    control.addEventListener('click', () => {
+      choice = document.documentElement.dataset.motion === 'on' ? 'off' : 'on';
+      try { localStorage.setItem('portfolio-motion', choice); } catch { /* Retain the in-memory choice. */ }
+      sync();
+    });
+    preference.addEventListener('change', sync);
+    sync();
+  }
+</script>

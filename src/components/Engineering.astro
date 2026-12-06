@@ -1,0 +1,44 @@
+---
+import MarketStudy from './MarketStudy';
+import DotGrid from './bits/DotGrid';
+import StackVelocity from './bits/StackVelocity';
+import type { Language, ContentSection } from '../lib/content';
+import '../styles/engineering.css';
+interface Props { lang: Language; work: ContentSection; architecture: ContentSection; }
+const {lang, work, architecture} = Astro.props;
+const es = lang === 'es';
+const [opening, ...workBody] = work.paragraphs;
+const question = /[“«][^”»]+[”»]\.?/.exec(opening);
+const architecturePanels = es ? ['Mi stack', 'Los modelos', 'Arquitectura de software'] : ['My stack', 'The models', 'Software architecture'];
+---
+<section id="zinklar" class="research" aria-labelledby="work-heading">
+  <div class="wrap research-grid">
+    <div class="research-copy">
+      <h2 id="work-heading">{work.title}</h2>
+      <p class="research-question">{question ? <>{opening.slice(0,question.index)}<strong>{question[0]}</strong>{opening.slice(question.index + question[0].length)}</> : opening}</p>
+      {workBody.map(p => <p>{p}</p>)}
+    </div>
+    <MarketStudy {lang} client:visible />
+  </div>
+</section>
+<section id="architecture" class="architecture" aria-labelledby="architecture-heading">
+  <div class="wrap engineering-grid">
+    <div class="architecture-statement">
+      <h2 id="architecture-heading">{architecture.title}</h2>
+      <div class="architecture-field" aria-hidden="true">
+        <DotGrid client:visible color="#3e3a34" activeColor="#ff5938" />
+        <svg viewBox="0 0 400 150" fill="none" preserveAspectRatio="xMidYMid meet">
+          <g stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14 75H95l22-31h63l20 31 30-45h43l22 18h39l12-15h36M95 75h55l25-16h38l26 36h28l24-20h91M95 75l29 35h34l15-14h28l21 24h52l24-19h84"/></g>
+          <g fill="currentColor"><circle cx="14" cy="75" r="4"/><circle cx="382" cy="33" r="4"/><circle cx="382" cy="75" r="4"/><circle cx="382" cy="101" r="4"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="engineering-panels">
+      {architecture.paragraphs.map((p, index) => <details id={index === 0 ? 'stack-reading' : undefined} class="engineering-panel" name="engineering-reading" open={index === architecture.paragraphs.length - 1}>
+        <summary>{architecturePanels[index] ?? architecture.title}<span aria-hidden="true"></span></summary>
+        <p id={index === 0 ? 'stack-story' : undefined}>{p}</p>
+      </details>)}
+    </div>
+  </div>
+  <StackVelocity {lang} client:visible />
+</section>

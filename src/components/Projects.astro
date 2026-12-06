@@ -1,0 +1,89 @@
+---
+import type { ContentSection, Language } from '../lib/content';
+import ProjectDetails from './ProjectDetails';
+import SummonTable from './SummonTable';
+import Arrow from './Arrow.astro';
+import '../styles/projects.css';
+
+interface Props {
+  lang: Language;
+  intro: ContentSection;
+  summon: ContentSection;
+  syncpal: ContentSection;
+}
+
+const { lang, intro, summon, syncpal } = Astro.props;
+const es = lang === 'es';
+const question = es ? '¿Quién se apunta a jugar?' : 'Who’s free to play?';
+const introParagraphs = intro.paragraphs.map(p => p.endsWith(question) ? p.slice(0, -question.length).trimEnd() : p);
+---
+<section id="projects" aria-labelledby="projects-heading" class="projects-chapter">
+  <div class="wrap">
+    <header class="projects-heading">
+      <h2 id="projects-heading">{intro.title}</h2>
+      <div>{introParagraphs.map(p => <p>{p}</p>)}</div>
+    </header>
+    <article id="summon" class="project summon-project" aria-labelledby="summon-title">
+      <div class="edition summon-edition">
+        <div class="summon-print">
+          <h3 id="summon-title">
+            <img src="/projects/summon-wordmark.svg" width="523" height="75" loading="lazy" alt={summon.title} />
+          </h3>
+          <p class="summon-question">{question}</p>
+          <div class="summon-sigil" aria-hidden="true">
+            <img class="summon-seal" src="/projects/summon-emblem.webp" width="560" height="560" alt="" loading="lazy" />
+          </div>
+          <div class="party-size">
+            <strong>1<span>/</span>4</strong>
+            <span>{es ? 'Plazas ocupadas' : 'Seats filled'}</span>
+          </div>
+        </div>
+        <SummonTable client:visible {lang} />
+      </div>
+      <div class="project-notes">
+        <div>
+          <p class="project-deck">{summon.paragraphs[0]}</p>
+          <ul class="project-links" aria-label={es ? 'Enlaces de Summon' : 'Summon links'}>
+            {summon.links.map(link => <li><a href={link.href}>{link.label} <Arrow/></a></li>)}
+          </ul>
+        </div>
+        <ProjectDetails client:visible project="summon" {lang} paragraphs={summon.paragraphs.slice(1)} />
+      </div>
+    </article>
+    <article id="syncpal" class="project syncpal-project" aria-labelledby="syncpal-title">
+      <div class="edition dispatch-edition">
+        <header class="dispatch-heading">
+          <h3 id="syncpal-title">{syncpal.title}</h3>
+          <span>{es ? 'Envío de ejemplo' : 'Example shipment'}</span>
+        </header>
+        <div class="dispatch-ticket" data-shipment>
+          <div class="dispatch-main">
+            <span class="dispatch-label">{es ? 'Número de seguimiento' : 'Tracking number'}</span>
+            <strong class="tracking-number">SP–2048</strong>
+            <ol class="dispatch-route" id="shipment-route">
+              <li><strong>Shopify</strong><span>{es ? 'Envío registrado' : 'Shipment recorded'}</span></li>
+              <li><strong>PayPal</strong><span>{es ? 'Seguimiento añadido al pago' : 'Tracking attached to payment'}</span></li>
+            </ol>
+            <div class="dispatch-rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="ticket-stub" aria-hidden="true">
+            <div class="ticket-barcode"></div><span>SP–2048</span>
+          </div>
+        </div>
+        <button class="dispatch-control" type="button" aria-controls="shipment-route" hidden
+          data-shop={es ? 'Ver el paso de Shopify' : 'Show Shopify step'}
+          data-pay={es ? 'Ver el paso de PayPal' : 'Show PayPal step'}>
+          <span>{es ? 'Ver el paso de PayPal' : 'Show PayPal step'}</span><b aria-hidden="true">→</b>
+        </button>
+      </div>
+      <div class="project-notes">
+        <p class="project-deck">{syncpal.paragraphs[0]}</p>
+        <ProjectDetails client:visible project="syncpal" {lang} paragraphs={syncpal.paragraphs.slice(1)} />
+      </div>
+    </article>
+  </div>
+</section>
+<script>
+  import '../scripts/shipment';
+  import '../scripts/summon-seal';
+</script>

@@ -1,0 +1,52 @@
+.bit-readable {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bit-decrypt,
+.bit-pressure {
+  display: inline-block;
+  position: relative;
+  color: inherit;
+  white-space: pre;
+}
+.bit-cell {
+  display: inline-grid;
+  vertical-align: baseline;
+}
+.bit-cell-metric,
+.bit-cell-ink {
+  grid-area: 1 / 1;
+}
+.bit-cell-metric {
+  visibility: hidden;
+}
+.bit-decrypt .bit-cell-ink {
+  justify-self: center;
+  inline-size: 0;
+  display: flex;
+  justify-content: center;
+}
+.bit-pressure .bit-cell-ink {
+  --p: var(--pressure, 0);
+  color: color-mix(in srgb, currentColor, #ff5938 calc(var(--p) * 100%));
+  transform-origin: 50% 85%;
+  transform: skewX(calc(var(--p) * -8deg)) scaleY(calc(1 + var(--p) * .14)) translateY(calc(var(--p) * -.025em));
+  transition: transform 110ms cubic-bezier(.2,.8,.2,1), color 110ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bit-pressure .bit-cell-ink {
+    transform: none;
+    color: inherit;
+    transition: none;
+  }
+}
+html[data-motion='off'] .bit-pressure .bit-cell-ink {
+  transform: none;
+  color: inherit;
+  transition: none;
+}

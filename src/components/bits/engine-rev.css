@@ -1,0 +1,76 @@
+.engine-rev {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  width: max-content;
+  max-width: 100%;
+}
+.engine-rev__gauge {
+  position: relative;
+  width: clamp(95px, 9.5vw, 125px);
+  flex-shrink: 1;
+  margin-right: clamp(2px, 1.1vw, 16px);
+}
+.engine-rev__diagram {
+  display: block;
+  width: 100%;
+  height: 50px;
+}
+.engine-rev__case, .engine-rev__bore {
+  stroke: #8d8171;
+  stroke-width: 1.1;
+}
+.engine-rev__shaft {stroke: #8c4e3b; stroke-dasharray: 2 2;}
+.engine-rev__journal {stroke: #ad5c42; stroke-width: 1.35;}
+.engine-rev__rod {stroke: #fa7850; stroke-linejoin: round; stroke-width: 2.4;}
+.engine-rev__pin {fill: #f0c3a5;}
+.engine-rev__crown {fill: #e4d7c1;}
+.engine-rev__ring {stroke: #29231f; stroke-width: 1.1;}
+.engine-rev[data-firing] .engine-rev__crown {fill: #ff9567;}
+.engine-rev__control, .engine-rev__mute {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.engine-rev button[hidden] {display: none;}
+.engine-rev__control {
+  gap: .55em;
+  padding: 0 11px;
+  border: 1px solid #82766a;
+  color: #f1e9da;
+  font: 400 12px/1 var(--mono, monospace);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+.engine-rev__control span {font: 400 15px/1 sans-serif; color: #ff805c;}
+.engine-rev__control:is(:hover, :focus-visible) {color: #ff9a79; border-color: #ff805c;}
+.engine-rev__control:active, .engine-rev[data-firing] .engine-rev__control {background-color: #3a2821;}
+.engine-rev__mute {color: #afa596; width: 44px; padding: 11px; border: 0;}
+.engine-rev__mute svg {width: 19px; height: 19px;}
+.engine-rev__mute:hover, .engine-rev__mute:focus-visible {color: #ff9976;}
+.engine-rev button:focus-visible {outline: 2px solid #ff805c; outline-offset: 3px;}
+.engine-rev__sparks {position: absolute; right: 12%; top: 13%; width: 0; height: 0; pointer-events: none;}
+.engine-rev__sparks i {
+  position: absolute;
+  display: block;
+  width: 5px;
+  height: 1.5px;
+  background: #ff966b;
+  transform-origin: left center;
+  animation: rev-spark 390ms cubic-bezier(.15,.7,.25,1) 146ms both;
+}
+@keyframes rev-spark {
+  0% {opacity:0; transform:rotate(var(--angle)) translateX(1px) scaleX(.55);}
+  18% {opacity:1;}
+  100% {opacity:0; transform:rotate(var(--angle)) translateX(16px) scaleX(.1);}
+}
+@media (prefers-reduced-motion: reduce) {
+  .engine-rev__sparks {display: none;}
+}
+html[data-motion='off'] .engine-rev__sparks {display: none;}

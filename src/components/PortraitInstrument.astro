@@ -1,0 +1,180 @@
+---
+import { getImage } from 'astro:assets';
+import portrait from '../../assets/me.png';
+import PortraitCrosshair from './PortraitCrosshair';
+
+interface Props {
+  lang: 'en' | 'es';
+}
+
+const { lang } = Astro.props;
+const label = lang === 'es'
+  ? 'Retrato de Miguel Burdeos Tébar de perfil, recortado sobre un disco bermellón.'
+  : 'A profile portrait of Miguel Burdeos Tébar, cut out against a vermilion disc.';
+const photo = await getImage({ src: portrait, width: 774, format: 'webp', quality: 87 });
+const placement = 'translate(-78 12) scale(.9)';
+const disc = { x: 329, y: 272, radius: 215 };
+const orbitAngles = Array.from({ length: 5 }, (_, i) => -42 + i * 5);
+const ticks = Array.from({ length: 86 }, (_, i) => 112 + i * 2.45);
+
+// This outline follows the actual photograph in its original 774 × 739 coordinates.
+const outline = `M 594 103
+  C 592 99 594 95 600 93 C 612 89 621 86 635 87.6
+  C 650 87 663 91 673 100 C 685 112 689 126 687 144
+  C 687 151 685 157 682 163 C 680 175 676 180 676 182
+  Q 675 193 683 202 Q 689 205 694 210
+  C 710 218 730 233 741 246 Q 751 254 758 269
+  C 769 289 769 309 764 331 Q 771 355 765 384
+  Q 769 372 770 369 L 770 438 Q 766 456 762 461
+  Q 757 476 760 490 Q 763 505 755 518 Q 751 524 738 526
+  L 726 530 Q 722 545 719 550 Q 714 559 695 561
+  C 663 566 632 562 602 551 Q 570 541 547 517
+  Q 537 512 526 508 Q 513 504 496 502
+  Q 480 506 465 512 Q 450 518 429 520 L 425 524
+  Q 429 532 429 540 Q 431 554 425 565 Q 420 573 408 576
+  Q 386 580 374 585 Q 353 595 337 597
+  Q 316 600 295 592 Q 282 588 277 582
+  Q 272 578 273 568 L 271 554 Q 271 550 278 546
+  Q 287 541 307 535 Q 321 527 327 521
+  Q 325 515 330 512 Q 335 509 343 511 L 350 505
+  Q 356 501 361 502 L 365 495 Q 368 489 373 492
+  Q 377 493 377 499 L 382 495 Q 382 483 392 471
+  Q 397 462 407 457 L 418 449 Q 402 447 395 445
+  Q 388 443 383 447 Q 375 460 365 472
+  Q 352 489 329 494 Q 297 499 264 499 L 213 505
+  L 207 507 Q 205 517 194 523 L 183 528
+  Q 178 534 169 539 Q 162 545 152 539
+  L 132 524 Q 119 518 113 508 Q 104 493 101 474
+  L 99 453 Q 98 446 102 443 L 107 443 Q 116 451 122 455
+  Q 135 454 151 459 L 164 464 Q 170 460 174 461 L 181 464
+  L 194 462 L 198 466 Q 222 466 242 461
+  Q 268 450 297 438 Q 330 424 350 415
+  Q 366 407 378 394 Q 386 385 396 386
+  Q 420 388 446 392 Q 455 394 458 406
+  Q 470 389 482 377 Q 491 367 501 360 Q 512 351 518 338
+  Q 507 326 503 322 Q 502 329 497 329 Q 493 328 492 323
+  L 485 325 Q 487 330 494 334 Q 498 339 495 342 L 493 342
+  Q 494 347 488 348 Q 490 353 485 353 Q 478 353 472 349
+  Q 472 356 468 355 L 462 351 L 455 340 Q 453 337 457 329 L 461 309
+  C 465 303 480 295 489 291 Q 494 279 505 279
+  Q 514 279 519 285 L 538 296 Q 539 283 546 268
+  Q 552 249 568 239 L 590 225 Q 600 220 611 216
+  L 609 212 Q 596 218 587 213 Q 582 210 583 205
+  L 582 201 Q 580 198 582 194 Q 579 191 580 187
+  L 580 182 Q 579 179 581 177 Q 574 176 577 169
+  L 581 159 Q 581 155 580 151 Q 575 147 578 140
+  L 582 138 Q 584 123 593 111 Z`;
+---
+<div class="portrait-instrument" data-portrait>
+  <svg class="portrait-print" role="img" aria-label={label} viewBox="0 0 640 600" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="portrait-outline"><path d={outline} /></clipPath>
+      <clipPath id="portrait-solar-disc"><circle cx={disc.x} cy={disc.y} r={disc.radius}/></clipPath>
+      <clipPath id="portrait-lens"><circle data-portrait-lens cx="339" cy="197" r="67"/></clipPath>
+      <pattern id="portrait-disc-grain" width="4.3" height="4.3" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+        <circle cx="1" cy="1" r=".65" fill="#3c160e"/>
+      </pattern>
+      <pattern id="portrait-ink" width="3.1" height="3.1" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+        <circle cx=".75" cy=".75" r=".52" fill="#171310"/>
+      </pattern>
+      <g id="portrait-pixels" transform={placement}>
+        <g clip-path="url(#portrait-outline)">
+          <image href={photo.src} x="0" y="0" width="774" height="739" preserveAspectRatio="none"/>
+        </g>
+      </g>
+      <g id="portrait-registration" fill="none" stroke-width="1">
+        <path d="M-5 0H5 M0 -5V5"/>
+      </g>
+    </defs>
+    <g aria-hidden="true">
+      <g transform="translate(22 -14)">
+        <g class="back-orbits" fill="none" stroke="#afa999" stroke-width=".8">
+          {orbitAngles.map((angle, i) => <ellipse cx="327" cy="275" rx={282 + i * 3} ry={204 - i * 7} transform={`rotate(${angle} 327 275)`} opacity={i === 0 ? '.56' : '.35'}/>)}
+        </g>
+        <g class="disc-plate">
+          <circle cx={disc.x} cy={disc.y} r={disc.radius} fill="#ff5938"/>
+          <circle cx={disc.x} cy={disc.y} r={disc.radius} fill="url(#portrait-disc-grain)" opacity=".42"/>
+          <g clip-path="url(#portrait-solar-disc)" fill="none" stroke="#35170f" stroke-width=".85" opacity=".53">
+            {Array.from({ length: 16 }, (_, i) => <ellipse cx="402" cy="268" rx={319 + i * 5} ry={178 + i * 5} transform="rotate(-37 402 268)"/>)}
+          </g>
+        </g>
+        <g class="orbit-index" fill="none" stroke="#a49e8c" stroke-width="1">
+          {ticks.map((angle, i) => <path d={`M329 36v${i % 5 === 0 ? -8 : -3.6}`} transform={`rotate(${angle} ${disc.x} ${disc.y})`} opacity={i % 5 === 0 ? '.85' : '.48'}/>)}
+        </g>
+      </g>
+      <g>
+        <use href="#portrait-pixels" class="toner"/>
+        <g transform={placement} clip-path="url(#portrait-outline)">
+          <rect x="95" y="80" width="679" height="525" fill="url(#portrait-ink)" opacity=".27"/>
+        </g>
+        <use href="#portrait-pixels" class="colour-proof"/>
+        <g clip-path="url(#portrait-lens)" class="lens-proof"><use href="#portrait-pixels"/></g>
+      </g>
+      <g class="finder" data-portrait-finder transform="translate(339 197)" stroke-width="1" fill="none">
+        <circle r="65" stroke="#f6eee0" opacity=".66" stroke-dasharray="75 27"/>
+        <path d="M-77 0h19 M58 0h19 M0 -77v19 M0 58v19" stroke="#fcf1da"/>
+      </g>
+      <use href="#portrait-registration" transform="translate(120 151)" stroke="#d4cfc5" opacity=".7"/>
+      <use href="#portrait-registration" transform="translate(533 68)" stroke="#d4cfc5" opacity=".7"/>
+    </g>
+  </svg>
+  <PortraitCrosshair client:load lang={lang}/>
+</div>
+
+<style>
+  .portrait-instrument {
+    width: 100%;
+    aspect-ratio: 640/600;
+    position: relative;
+    isolation: isolate;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+  }
+  .portrait-print { display: block; width: 100%; height: auto; overflow: visible; }
+  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+    @media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+      :global(#intro) { view-timeline-name: --portrait-scroll; }
+      .disc-plate { --depth: 30px; }
+      .back-orbits, .orbit-index { --depth: 52px; }
+      :global(html[data-motion='on']) :is(.disc-plate, .back-orbits, .orbit-index) {
+        animation: orbital-depth 1s linear both;
+        /* Keep the timeline out of the animation shorthand for Chromium. */
+        animation-timeline: --portrait-scroll !important;
+        animation-range: exit 0% exit 100%;
+      }
+      @keyframes orbital-depth {
+        from { transform: translateY(0); }
+        to { transform: translateY(var(--depth)); }
+      }
+    }
+  }
+  .toner { filter: grayscale(1) contrast(1.35) brightness(.91) sepia(.17); }
+  .lens-proof, .finder, .colour-proof { opacity: 0; transition: opacity 180ms ease-out; }
+  .portrait-instrument[data-proof] .colour-proof { opacity: 1; }
+  .portrait-instrument[data-tracking]:not([data-proof]) :is(.lens-proof, .finder) { opacity: 1; }
+  :global(.portrait-toggle) {
+    position: absolute;
+    inset: auto 3.5% 7% auto;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    cursor: pointer;
+    color: #eee9dc;
+    background: #121311;
+    border: 1px solid #6f6b62;
+    transition: color .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  :global(.portrait-toggle[hidden]) { display: none; }
+  :global(.portrait-toggle:focus-visible) { outline: 2px solid #ff785b; outline-offset: 4px; }
+  :global(.portrait-toggle:hover), :global(.portrait-toggle[aria-pressed='true']) { color: #ff7656; border-color: currentColor; }
+  :global(.portrait-toggle:active) { transform: scale(.94); }
+  :global(html[data-motion='off']) :is(.lens-proof, .finder, .colour-proof, :global(.portrait-toggle)) { transition: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .lens-proof, .finder, .colour-proof, :global(.portrait-toggle) { transition: none; }
+    .portrait-instrument[data-tracking]:not([data-proof]) :is(.lens-proof, .finder) { opacity: 0; }
+  }
+</style>

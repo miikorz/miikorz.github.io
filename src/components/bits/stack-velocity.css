@@ -1,0 +1,73 @@
+.stack-tape {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding-block: clamp(11px, 1.3vw, 23px);
+  border-block: 1px solid #494741;
+  background: #141412;
+  color: #eeeae0;
+  text-decoration: none;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+.stack-tape:is(:hover, :focus-visible) {
+  background: #1d1b18;
+  color: #fffaf0;
+  border-color: #ff7555;
+}
+.stack-tape:focus-visible { outline: 2px solid #ff7555; outline-offset: -3px; }
+.stack-tape__track, .stack-tape__group { display: flex; width: max-content; align-items: center; }
+.stack-tape__track { transform-origin: center; }
+.stack-tape__group {
+  gap: .28em;
+  font: 800 clamp(34px, 4.25vw, 82px)/.93 var(--display, "Barlow Condensed", sans-serif);
+  text-transform: uppercase;
+  letter-spacing: -.042em;
+  padding-inline-start: .45em;
+}
+.stack-tape__group b { font-weight: inherit; }
+.stack-tape__group b:nth-of-type(2) { -webkit-text-stroke: 1px currentColor; -webkit-text-fill-color: transparent; }
+.stack-tape__group i { color: #ff6949; font-style: normal; }
+.stack-tape__turn { font: 400 .53em/1 var(--mono, monospace); align-self: center; }
+@media (max-width: 700px) {
+  .stack-tape__group { font-size: clamp(25px, 7.8vw, 41px); }
+  .stack-tape:not([data-moving]) .stack-tape__track { width: 100%; justify-content: center; }
+  .stack-tape:not([data-moving]) .stack-tape__group:not(:first-child) { display:none; }
+}
+@media (forced-colors: active) {
+  .stack-tape__group b:nth-of-type(2) { -webkit-text-fill-color: currentColor; }
+}
+.stack-tape__secondary,
+.stack-tape__skills {
+  display: flex;
+  width: var(--skills-width, max-content);
+  align-items: center;
+}
+.stack-tape__secondary {
+  padding-inline: var(--skills-inset, 0);
+  margin-top: clamp(10px, 1.1vw, 17px);
+  color: #b7afa2;
+  font: 400 clamp(12px, 1.08vw, 16px)/1.4 var(--mono);
+  letter-spacing: .015em;
+}
+.stack-tape__skills {flex-wrap: var(--skills-wrap, nowrap); row-gap: 5px;}
+.stack-tape__skills:not(:first-child) {display: var(--skills-repeat, flex);}
+.stack-tape__skills span { white-space: nowrap; }
+.stack-tape__skills span::before {
+  content: "·";
+  color: #e88767;
+  padding-inline: clamp(9px, 1.2vw, 19px);
+}
+html[data-motion="off"] .stack-tape {
+  --skills-width: auto;
+  --skills-inset: var(--gutter);
+  --skills-wrap: wrap;
+  --skills-repeat: none;
+}
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  .stack-tape {
+    --skills-width: auto;
+    --skills-inset: var(--gutter);
+    --skills-wrap: wrap;
+    --skills-repeat: none;
+  }
+}

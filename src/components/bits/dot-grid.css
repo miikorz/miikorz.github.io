@@ -1,0 +1,15 @@
+.bit-dot-grid {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: radial-gradient(circle at center, var(--grid-ink) 1px, transparent 1.25px);
+  background-size: var(--grid-step) var(--grid-step);
+}
+.bit-dot-grid canvas {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+.bit-dot-grid[data-live] { background-image: none; }
+.bit-dot-grid[data-live] canvas { display: block; }
