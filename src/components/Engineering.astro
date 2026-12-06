@@ -1,5 +1,5 @@
 ---
-import MarketStudy from './MarketStudy';
+import ResearchWorkflow from './ResearchWorkflow';
 import DotGrid from './bits/DotGrid';
 import StackVelocity from './bits/StackVelocity';
 import type { Language, ContentSection } from '../lib/content';
@@ -18,7 +18,7 @@ const architecturePanels = es ? ['Mi stack', 'Los modelos', 'Arquitectura de sof
       <p class="research-question">{question ? <>{opening.slice(0,question.index)}<strong>{question[0]}</strong>{opening.slice(question.index + question[0].length)}</> : opening}</p>
       {workBody.map(p => <p>{p}</p>)}
     </div>
-    <MarketStudy {lang} client:visible />
+    <ResearchWorkflow {lang} client:visible />
   </div>
 </section>
 <section id="architecture" class="architecture" aria-labelledby="architecture-heading">

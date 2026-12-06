@@ -21,7 +21,7 @@ npm run build
 npm run preview
 ```
 
-Astro generates both editions as static HTML in `dist/`. Local React Bits adaptations power the portrait lens, interactive lettering and project previews. GSAP animates the engine, study charts, Summon seal and SyncPal shipment. The header motion control remembers the visitor’s choice, and the site respects the system preference for reduced motion. The V8 recording plays on request and has its own mute control.
+Astro generates both editions as static HTML in `dist/`. Local React Bits adaptations power the portrait lens, interactive lettering and project previews. GSAP animates the engine, Summon seal and SyncPal shipment. The Zinklar chapter maps the steps of a research study and the agents involved. The header motion control remembers the visitor’s choice, and the site respects the system preference for reduced motion. The V8 recording plays on request and has its own mute control.
 
 ## GitHub Pages
 
